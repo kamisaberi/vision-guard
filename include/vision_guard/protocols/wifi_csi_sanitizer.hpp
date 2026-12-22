@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
@@ -39,7 +40,7 @@ public:
     {
         if (!std::isfinite(cfg.max_subcarrier_amp) || cfg.max_subcarrier_amp <= 0.0f ||
             !std::isfinite(cfg.min_active_std) || cfg.min_active_std < 0.0f) {
-            out_sanitized.fill(0.0f);
+            std::fill(out_sanitized.begin(), out_sanitized.end(), 0.0f);
             return CsiSanitizeStatus::REJECT_INVALID_SIGNAL;
         }
 
@@ -50,11 +51,11 @@ public:
         for (size_t k = 0; k < NUM_SUBCARRIERS; ++k) {
             const float v = raw_amp[k];
             if (!std::isfinite(v) || v < 0.0f) {
-                out_sanitized.fill(0.0f);
+                std::fill(out_sanitized.begin(), out_sanitized.end(), 0.0f);
                 return CsiSanitizeStatus::REJECT_INVALID_SIGNAL;
             }
             if (v > cfg.max_subcarrier_amp) {
-                out_sanitized.fill(0.0f);
+                std::fill(out_sanitized.begin(), out_sanitized.end(), 0.0f);
                 return CsiSanitizeStatus::REJECT_RF_JAMMING_SATURATION;
             }
             if (cfg.mask_guard_and_dc && is_masked_subcarrier(k)) {
@@ -68,7 +69,7 @@ public:
         }
 
         if (active_count == 0) {
-            out_sanitized.fill(0.0f);
+            std::fill(out_sanitized.begin(), out_sanitized.end(), 0.0f);
             return CsiSanitizeStatus::REJECT_INVALID_SIGNAL;
         }
 
@@ -78,7 +79,7 @@ public:
         const double std_dev = (var > 0.0) ? std::sqrt(var) : 0.0;
 
         if (!std::isfinite(std_dev) || std_dev < static_cast<double>(cfg.min_active_std)) {
-            out_sanitized.fill(0.0f);
+            std::fill(out_sanitized.begin(), out_sanitized.end(), 0.0f);
             return CsiSanitizeStatus::REJECT_RF_JAMMING_SATURATION;
         }
 
