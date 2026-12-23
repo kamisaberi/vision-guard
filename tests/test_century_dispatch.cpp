@@ -39,7 +39,7 @@ std::vector<uint8_t> make_cart_frame(uint16_t pillar_id,
     return buf;
 }
 
-SentinelRawPacket wrap_pkt(const uint8_t* data, size_t len, uint32_t reserved = 0U) {
+SentinelRawPacket wrap_pkt(const uint8_t* data, size_t len, uint8_t reserved = 0U) {
     return SentinelRawPacket{data, len, 0ULL, 0U, 0x0800U, 0U, reserved};
 }
 } // namespace
