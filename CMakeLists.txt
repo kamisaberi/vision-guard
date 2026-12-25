@@ -235,3 +235,6 @@ configure_file(
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/vision_guard.pc
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
 )
+
+add_test(NAME TestAryoVisionCentury COMMAND $<TARGET_FILE:aryo-vision> verify-century)
+add_test(NAME TestAryoVisionOnnx COMMAND $<TARGET_FILE:aryo-vision> verify-onnx)
