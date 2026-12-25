@@ -188,10 +188,10 @@ int main(int argc, char *argv[])
         bool p92_nom = true, p92_flt = false;
 
         const bool ok =
-            simulate_p48_bioreactor(0.4, p48_nom) && !p48_nom &&
-            simulate_p48_bioreactor(100.0, p48_flt) && p48_flt &&
+            simulate_p48_bioreactor(0.5, p48_nom) && !p48_nom &&
+            simulate_p48_bioreactor(4.0, p48_flt) && p48_flt &&
             simulate_p92_bsl4(0.0, p92_pa, p92_nom) && !p92_nom &&
-            simulate_p92_bsl4(50.0, p92_pa, p92_flt) && p92_flt;
+            simulate_p92_bsl4(20.0, p92_pa, p92_flt) && p92_flt;
 
         std::cout << "[aryo-vision] Century RK4 Twins (P48/P92): " << (ok ? "PASS" : "FAIL") << "\n";
         return ok ? 0 : 1;
